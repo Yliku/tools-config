@@ -15,6 +15,14 @@ cd /d "C:\Users\Yliku\AppData\Roaming\Sublime Text\Packages\"  	// Sublime Text�
 move .\User\ D:\www\02config\sublimeText\User
 ```
 
+- VScode
+	- 只需要监听目录下的这几个文件：settings.json ， keybindings.json ， snippets/
+```bash
+move "%APPDATA%\Code\User\settings.json" D:\www\02config\vscode\settings.json
+move "%APPDATA%\Code\User\keybindings.json" D:\www\02config\vscode\keybindings.json
+robocopy "%APPDATA%\Code\User\snippets" D:\www\02config\vscode\snippets /E 			// move命令会拒绝访问
+```
+
 3. 创建配置文件的软链接，指向Git仓库的配置
 ```bash
 mklink /D "%APPDATA%\Sublime Text\Packages\User" D:\www\02config\sublimeText\User	// 	/D代表文件夹，不加/D代表文件，在 Packages下面创建一个叫User的“链接” 
