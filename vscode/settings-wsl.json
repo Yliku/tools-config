@@ -1,0 +1,5 @@
+// WSL 的 Ubuntu 中使用的配置，该文件默认位置：~/.vscode-server/data/Machine/settings.json
+{
+    "php-cs-fixer.executablePath": "/home/yliku/.config/composer/vendor/bin/php-cs-fixer",
+    "php-cs-fixer.config": "/home/yliku/.vscode-server/data/Machine/php-cs-fixer/config.php"
+}

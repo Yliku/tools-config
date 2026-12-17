@@ -1,0 +1,9 @@
+﻿ms-ceintl.vscode-language-pack-zh-hans
+ms-dotnettools.csdevkit
+ms-dotnettools.csharp
+ms-dotnettools.vscode-dotnet-runtime
+ms-vscode.sublime-keybindings
+ms-vscode.powershell
+ms-vscode-remote.remote-wsl
+openai.codex-audio
+visualstudiotoolsforunity.vstuc
