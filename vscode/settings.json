@@ -8,19 +8,49 @@
     "chat.viewSessions.orientation": "stacked", // Chat 会话视图采用堆叠布局
     "workbench.tree.indent": 24, // 文件资源管理器树形目录的缩进宽度
     "editor.wordWrap": "on", // 编辑器自动换行
-    "editor.formatOnSave": true, // 保存文件时自动格式化，全局配置；JSON/JSONC 中又单独配置了一次。后者属于语言专属配置，会覆盖对应语言的全局设置
+    "editor.formatOnSave": true, // 全局配置，保存文件时自动格式化；JSON/JSONC 中又单独配置了一次。后者属于语言专属配置，会覆盖对应语言的全局设置
+
+    // 针对 JSON / JSONC 文件的专属配置规则，意味着：里面的这些设置只对 JSON / JSONC 文件生效
     "[json][jsonc]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode", // JSON / JSONC 默认格式化工具使用 Prettier
         "editor.formatOnSave": true, // JSON / JSONC 保存时自动格式化
         "prettier.tabWidth": 4, // Prettier 缩进宽度为 4 个空格
     },
-    "[php]": {
-        "editor.codeActionsOnSave": {
-            "source.organizeImports": "never", // 保存时不自动整理 PHP 的 use 导入语句
-        },
-        "editor.defaultFormatter": "open-southeners.laravel-pint",
+
+    "[powershell]": {
+        "editor.defaultFormatter": "ms-vscode.powershell", // PowerShell 默认格式化工具
+        "editor.formatOnSave": true,
     },
-    "editor.codeActionsOnSave": {}, // 保存文件时执行的代码操作（当前未配置）
+
+    "laravel-pint.enable": false, // 禁用 Laravel Pint 扩展，，避免两个格式化工具同时参与工作
+    "php-cs-fixer.executablePath": "/home/yliku/.config/composer/vendor/bin/php-cs-fixer", // 指定 PHP CS Fixer 可执行文件的位置，需要通过 composer全局安装 （composer global require friendsofphp/php-cs-fixer） 后使用
+    "php-cs-fixer.config": "/home/yliku/.vscode-server/data/Machine/php-cs-fixer/config.php", // 指定 PHP CS Fixer 的配置文件
+    "php-cs-fixer.onsave": false, // 关闭扩展自己的独立保存监听，避免重复执行（保存文件时是否自动执行 PHP CS Fixer）
+    // 这里需要区分两个配置： "php-cs-fixer.onsave": false, "editor.formatOnSave": true 它们不是同一个东西
+    // php-cs-fixer.onsave	PHP CS Fixer 扩展自身的保存触发机制
+    // editor.formatOnSave	VS Code 通用的保存时格式化机制
+    // 目前采用的是 VS Code 原生的 editor.formatOnSave，由 editor.defaultFormatter 决定具体使用哪个格式化工具。
+
+    // 针对 php文件的专属配置规则
+    "[php]": {
+        // 控制保存文件时是否自动执行代码操作（Code Actions）
+        "editor.codeActionsOnSave": {
+            // "source.organizeImports": "never", // 保存时不自动整理 PHP 的 use/Imports 导入语句
+        },
+        // "editor.defaultFormatter": "open-southeners.laravel-pint",
+        "editor.defaultFormatter": "junstyle.php-cs-fixer", // 指定 PHP 文件默认使用哪个格式化扩展（vscode 插件 ID）
+        "editor.formatOnSave": true, // 保存 PHP 文件时自动格式化
+        "editor.detectIndentation": false, // 不让 VS Code 自动猜测缩进方式
+        // - true：根据文件现有内容自动判断缩进方式
+        // - false：不自动检测，严格使用你设置的 insertSpaces 和 tabSize
+        // 比如：某个PHP 文件原本使用 2 个空格缩进。 如果 detectIndentation 是 true，VS Code 可能自动识别并采用 2 个空格。 如果是 false，则使用你在settings.json配置文件中明确指定的 Tab 缩进。
+        "editor.insertSpaces": false, // 控制按下 Tab 键时插入什么内容；true插入空格，false插入真正的 Tab 字符
+        "editor.tabSize": 4, // Tab 键对应的空格数，只有在 insertSpaces 为 true 时生效
+    },
+    "editor.codeActionsOnSave": {},
+
+    // Remote Development（远程开发）相关配置
+    "remote.autoForwardPortsSource": "hybrid", // 保存文件时执行的代码操作（当前未配置）
 }
 /*
  * 在 VS Code 中，文件扩展名不一定代表实际语法，VS Code 的 settings.json 等配置文件的实际格式是 JSONC，而不是严格的标准 JSON
