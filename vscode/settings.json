@@ -1,0 +1,28 @@
+{
+    "security.workspace.trust.untrustedFiles": "open", // 对不受信任的文件，直接打开
+    "editor.fontSize": 12, // 编辑器字体大小
+    "workbench.colorTheme": "Monokai", // 编辑器颜色主题
+    "editor.multiCursorModifier": "ctrlCmd", // 多光标操作使用 Ctrl（Windows/Linux）或 Cmd（macOS）
+    "github.copilot.nextEditSuggestions.enabled": true, // 启用 GitHub Copilot 下一步编辑建议
+    "editor.minimap.enabled": false, // 禁用代码缩略图
+    "chat.viewSessions.orientation": "stacked", // Chat 会话视图采用堆叠布局
+    "workbench.tree.indent": 24, // 文件资源管理器树形目录的缩进宽度
+    "editor.wordWrap": "on", // 编辑器自动换行
+    "editor.formatOnSave": true, // 保存文件时自动格式化，全局配置；JSON/JSONC 中又单独配置了一次。后者属于语言专属配置，会覆盖对应语言的全局设置
+    "[json][jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode", // JSON / JSONC 默认格式化工具使用 Prettier
+        "editor.formatOnSave": true, // JSON / JSONC 保存时自动格式化
+        "prettier.tabWidth": 4, // Prettier 缩进宽度为 4 个空格
+    },
+    "[php]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "never", // 保存时不自动整理 PHP 的 use 导入语句
+        },
+    },
+    "editor.codeActionsOnSave": {}, // 保存文件时执行的代码操作（当前未配置）
+}
+/*
+ * 在 VS Code 中，文件扩展名不一定代表实际语法，VS Code 的 settings.json 等配置文件的实际格式是 JSONC，而不是严格的标准 JSON
+ * 文件后缀名 .json 是 标准JSON： 不允许注释，不允许最后一个属性后面保留逗号 
+ * 文件后缀名 .jsonc 是 JSONC格式（JSON with Comments）： JSONC 允许 注释 和 尾随逗号
+ */
