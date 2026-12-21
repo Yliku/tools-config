@@ -1,0 +1,69 @@
+{
+    // "debug": "status",  // status 在控制台输出调试信息
+    "debug": "true",  // true 输出更详细调试信息
+    "open_console_on_failure": true,    // 格式化失败时自动打开控制台
+
+    "auto_format": {    // 将某种 Syntax 分配给哪个工具进行处理
+        "config": {
+            "format_on_save": false,    // 全局开启保存自动格式化，不要开启，否则没配置的语法也会自动调用格式化工具导致报错
+            "format_on_paste": false,
+        },
+        // "yaml": "prettier",          // 匹配 .yml/.yaml 对应的 YAML语法，将这种语法的文件交给 prettier 进行处理，必须使用该插件实际注册的 UID
+    },
+
+    // 如果配置了 formatters，那么所有语法的配置都得重新写，会覆盖默认配置
+    "formatters": {
+        "prettier": {       // 配置prettier模块 - 格式化工具（名字为： Modules Info 列表里面的 UID参数名）Formatter 需要通过 UID 找到具体的格式化模块
+            "enable": true,     // 启用该模块
+            "config_path": {    // 对应 Syntax ，指定 Prettier 应该使用哪个配置文件（格式化规则）
+                "ignore_dotfiles": true,    // 不采用项目中自动发现的本地配置；忽略项目配置文件，不代表忽略 .prettierignore 文件
+                "default": "${packages}/User/formatter.assets/config/prettier_rc.json",     // 其他没指定的语法，使用默认的配置文件
+                "yaml": "${packages}/User/formatter.assets/config/prettier_2_space.json",   // YAML语法使用的配置文件
+            },
+            "format_on_save": true,             // 保存时自动格式化
+            // "executable_path": "prettier",      // 可省略，Formatter 官方文档说明，如果省略该选项或设为 null，它会尝试使用系统 PATH 中的全局程序，或自动发现项目中的内置模块
+            "syntaxes": ["yaml", "json"]        // 必须写，开启自动保存后，这些类型的文件将会交由 Prettier处理
+        }
+    }
+}
+
+// 注意：
+// auto_format.config.format_on_save 和 formatters.语法UID.format_on_save 只能二选一，否则会有冲突
+
+// 方案 A： （推荐）明确划分模块职责（由 formatters 分模块配置）
+// {
+//     "auto_format": {
+//         "config": {
+//             "format_on_save": false,   // 这里 false
+//             "format_on_paste": false,
+//         },
+//         // 这里不给 语法分配格式化工具
+//     },
+//     "formatters": {
+//         "prettier": {
+//             "enable": true,
+//             "format_on_save": true,      // 这里 true
+//             "syntaxes": ["yaml", "json"]     // 需要写匹配到的语法
+//         },
+//     }
+// }
+
+// 方案 B： 由 Auto-detect Formatting 统一管理
+// 交由 auto_format 统一分配，对所有文件启动自动格式化，并由 auto_format 来给 每种语法 分配 格式化工具
+// 不写 formatters 参数，否则会覆盖所有默认配置，导致 Formatter 找不到所有配置文件的路径，所有语法的配置都得重写
+// {
+//     "auto_format": {
+//         "config": {
+//             "format_on_save": true,
+//             "format_on_paste": false
+//         },
+//         "yaml": "prettier",
+//         "javascript": "prettier",
+//         "typescript": "prettier",
+//         "vue": "prettier",
+//         "html": "prettier",
+//         "css": "prettier",
+//         "markdown": "prettier",
+//         "json": "jsonmax"
+//     },
+// }

@@ -1,0 +1,3 @@
+/config/*
+!/config/prettier_2_space.json
+!/config/prettier_rc.json
